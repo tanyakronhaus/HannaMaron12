@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>חנה מרון 12 | פרויקט מגורים חדש בת"א</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #b8923f;
+      --gold-light: #d4af5e;
+      --gold-dark: #8a6d2f;
+      --cream: #faf6ef;
+      --cream-dark: #f0e8d8;
+      --charcoal: #1a1a1a;
+      --charcoal-soft: #2d2d2d;
+      --forest: #2c5e3f;
+      --forest-light: #3a7a52;
+      --white: #ffffff;
+      --text-muted: #6b6b6b;
+      --shadow-soft: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-medium: 0 8px 40px rgba(0,0,0,0.12);
+      --shadow-gold: 0 4px 20px rgba(184,146,63,0.25);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(250,246,239,0.92) 0%,
+        rgba(250,246,239,0.75) 30%,
+        rgba(250,246,239,0.50) 55%,
+        rgba(250,246,239,0.85) 80%,
+        rgba(250,246,239,1) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      padding: 48px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Presale badge */
+    .presale-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 24px;
+      margin-bottom: 24px;
+      animation: fadeSlideDown 0.8s ease-out both;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .project-name {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-weight: 900;
+      font-size: clamp(48px, 12vw, 72px);
+      line-height: 1;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+      animation: fadeIn 1s ease-out 0.2s both;
+    }
+
+    .project-number {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-weight: 900;
+      font-size: clamp(64px, 16vw, 96px);
+      line-height: 0.9;
+      color: var(--gold);
+      margin-bottom: 16px;
+      animation: fadeIn 1s ease-out 0.3s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 16px;
+      animation: expandWidth 0.8s ease-out 0.5s both;
+    }
+
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 60px; }
+    }
+
+    .subtitle {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+      animation: fadeIn 1s ease-out 0.6s both;
+    }
+
+    .location-line {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(22px, 5.5vw, 30px);
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 6px;
+      animation: fadeIn 1s ease-out 0.7s both;
+    }
+
+    .sub-location {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 28px;
+      animation: fadeIn 1s ease-out 0.8s both;
+    }
+
+    /* Early opportunity tag */
+    .early-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--charcoal);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border: 1px solid var(--gold-dark);
+      margin-bottom: 32px;
+      animation: fadeIn 1s ease-out 0.9s both;
+    }
+
+    .early-tag svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--gold-light);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: fadeIn 1.5s ease-out 1.5s both;
+      cursor: pointer;
+    }
+
+    .scroll-indicator span {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-left: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      transform: rotate(-45deg);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: rotate(-45deg) translateY(0); }
+      50% { transform: rotate(-45deg) translateY(6px); }
+    }
+
+    /* ── HIGHLIGHTS ── */
+    .highlights {
+      width: 100%;
+      background: var(--white);
+      padding: 40px 24px;
+    }
+
+    .highlights-grid {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .highlight-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .highlight-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--forest);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .highlight-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.4;
+    }
+
+    /* ── FORM SECTION ── */
+    .form-section {
+      width: 100%;
+      padding: 48px 24px 64px;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+    }
+
+    .form-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .form-header h2 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .form-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .lead-form {
+      background: var(--white);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-medium);
+      border-top: 3px solid var(--gold);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 16px; /* prevent zoom on iOS */
+      border: 1.5px solid #ddd;
+      background: var(--cream);
+      color: var(--charcoal);
+      transition: all 0.3s ease;
+      outline: none;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .form-group input::placeholder {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .form-group input:focus {
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(184,146,63,0.12);
+    }
+
+    .form-group input.error {
+      border-color: #d44;
+      background: #fff5f5;
+    }
+
+    .error-msg {
+      font-size: 12px;
+      color: #d44;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      color: var(--white);
+      font-family: 'Heebo', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold-dark);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .submit-btn.loading {
+      pointer-events: none;
+      color: transparent;
+    }
+
+    .submit-btn.loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    /* Success state */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--white);
+      box-shadow: var(--shadow-medium);
+      border-top: 3px solid var(--forest);
+    }
+
+    .success-message.visible {
+      display: block;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--forest);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .success-message h3 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .success-message p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+    }
+
+    .footer a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    /* ── DESKTOP ── */
+    @media (min-width: 768px) {
+      .hero-content {
+        max-width: 600px;
+        padding-top: 72px;
+      }
+
+      .highlights-grid {
+        max-width: 600px;
+      }
+
+      .form-wrapper {
+        max-width: 520px;
+      }
+
+      .lead-form, .success-message {
+        padding: 40px 36px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        min-height: 90vh;
+      }
+
+      .hero-content {
+        max-width: 700px;
+        padding-top: 80px;
+      }
+
+      .highlights-grid {
+        max-width: 640px;
+        gap: 24px;
+      }
+
+      .form-wrapper {
+        max-width: 560px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="חנה_מרון_מודעה_2.png" alt="חנה מרון 12 – פרויקט מגורים" />
+    </div>
+
+    <div class="hero-content">
+      <div class="presale-badge">PRESALE</div>
+
+      <div class="project-name">חנה מרון</div>
+      <div class="project-number">12</div>
+
+      <div class="divider"></div>
+
+      <div class="subtitle">פרויקט מגורים חדש</div>
+      <div class="location-line">בשכונה הכי ירוקה בת״א</div>
+      <div class="sub-location">צמודה לפארק החרושת</div>
+
+      <div class="early-tag">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        הזדמנות מוקדמת לרכישה
+      </div>
+    </div>
+
+    <div class="scroll-indicator" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">
+      <span>השאירו פרטים</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ═══ HIGHLIGHTS ═══ -->
+  <section class="highlights">
+    <div class="highlights-grid">
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="highlight-label">מפרט יוקרתי</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="highlight-label">דירות מרווחות</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75"/></svg>
+        </div>
+        <div class="highlight-label">ירוק ושקט</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FORM ═══ -->
+  <section class="form-section" id="form-section">
+    <div class="form-wrapper">
+      <div class="form-header">
+        <h2>רוצים לשמוע עוד?</h2>
+        <p>השאירו פרטים ונציג מטעמנו ייצור אתכם קשר<br>בהקדם עם כל המידע על הפרויקט</p>
+      </div>
+
+      <div class="lead-form" id="leadForm">
+        <div class="form-group">
+          <label for="fullName">שם מלא</label>
+          <input type="text" id="fullName" name="fullName" placeholder="הכניסו שם מלא" autocomplete="name" required />
+          <div class="error-msg" id="nameError">נא להזין שם מלא</div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" name="phone" placeholder="050-0000000" autocomplete="tel" required dir="ltr" style="text-align:right;" />
+          <div class="error-msg" id="phoneError">נא להזין מספר טלפון תקין</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">אימייל</label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email" required dir="ltr" style="text-align:right;" />
+          <div class="error-msg" id="emailError">נא להזין כתובת אימייל תקינה</div>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+          שלחו לי פרטים
+        </button>
+
+        <div class="form-note">
+          *הפרטים שלכם מאובטחים ולא יועברו לצד שלישי
+        </div>
+      </div>
+
+      <div class="success-message" id="successMessage">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>הפרטים נשלחו בהצלחה!</h3>
+        <p>תודה על ההתעניינות בפרויקט חנה מרון 12.<br>נציג מטעמנו ייצור אתכם קשר בהקדם.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    חנה מרון 12 — פרויקט מגורים חדש בת״א &nbsp;|&nbsp; כל הזכויות שמורות &copy; 2026
+  </footer>
+
+  <script>
+    // ═══════════════════════════════════════════════════════
+    // GOOGLE SHEETS INTEGRATION
+    // ═══════════════════════════════════════════════════════
+    //
+    // כדי לחבר את הטופס ל-Google Sheets:
+    //
+    // 1. פתחו Google Sheet חדש
+    // 2. בשורה הראשונה הוסיפו כותרות: timestamp | fullName | phone | email
+    // 3. לחצו על Extensions > Apps Script
+    // 4. הדביקו את הקוד הבא:
+    //
+    //    function doPost(e) {
+    //      var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    //      var data = JSON.parse(e.postData.contents);
+    //      sheet.appendRow([
+    //        new Date().toLocaleString('he-IL'),
+    //        data.fullName,
+    //        data.phone,
+    //        data.email
+    //      ]);
+    //      return ContentService
+    //        .createTextOutput(JSON.stringify({status: 'success'}))
+    //        .setMimeType(ContentService.MimeType.JSON);
+    //    }
+    //
+    // 5. Deploy > New deployment > Web App
+    //    - Execute as: Me
+    //    - Who has access: Anyone
+    // 6. העתיקו את ה-URL שקיבלתם והדביקו אותו למטה:
+    //
+    // ═══════════════════════════════════════════════════════
+
+    const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwcBU0lgguoTh3GLlOmdm7B1PB5HqPkoERp9aZtv0DAEoj3jJerB6IXT9TH-Arq6cOtWA/exec';
+
+    function validateForm() {
+      let valid = true;
+
+      const name = document.getElementById('fullName');
+      const phone = document.getElementById('phone');
+      const email = document.getElementById('email');
+
+      // Reset
+      [name, phone, email].forEach(el => el.classList.remove('error'));
+      document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('visible'));
+
+      if (!name.value.trim() || name.value.trim().length < 2) {
+        name.classList.add('error');
+        document.getElementById('nameError').classList.add('visible');
+        valid = false;
+      }
+
+      const phoneRegex = /^[\d\-\+\s\(\)]{9,15}$/;
+      if (!phoneRegex.test(phone.value.trim())) {
+        phone.classList.add('error');
+        document.getElementById('phoneError').classList.add('visible');
+        valid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        email.classList.add('error');
+        document.getElementById('emailError').classList.add('visible');
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    async function handleSubmit() {
+      if (!validateForm()) return;
+
+      const btn = document.getElementById('submitBtn');
+      btn.classList.add('loading');
+
+      const payload = {
+        fullName: document.getElementById('fullName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim()
+      };
+
+      try {
+        if (GOOGLE_SHEETS_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+          await fetch(GOOGLE_SHEETS_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // Demo mode – simulate a short delay
+          await new Promise(r => setTimeout(r, 1200));
+          console.log('Demo mode – lead data:', payload);
+        }
+
+        // Show success
+        document.getElementById('leadForm').style.display = 'none';
+        document.getElementById('successMessage').classList.add('visible');
+      } catch (err) {
+        console.error('Error submitting form:', err);
+        alert('אירעה שגיאה, אנא נסו שנית');
+      } finally {
+        btn.classList.remove('loading');
+      }
+    }
+
+    // Allow Enter key to submit
+    document.querySelectorAll('.lead-form input').forEach(input => {
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSubmit();
+      });
+    });
+  </script>
+</body>
+</html>

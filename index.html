@@ -673,7 +673,7 @@
     //
     // ═══════════════════════════════════════════════════════
 
-    const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwcBU0lgguoTh3GLlOmdm7B1PB5HqPkoERp9aZtv0DAEoj3jJerB6IXT9TH-Arq6cOtWA/exec';
+    const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxuxSo10wfCRG8QptTRzFbTxtHfEAZl78mt6hnZGs4tllfex4_4y9DjEXNf3MjNuG8czg/exec';
 
     function validateForm() {
       let valid = true;
@@ -723,11 +723,15 @@
 
       try {
         if (GOOGLE_SHEETS_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+          const form = new FormData();
+          form.append('fullName', payload.fullName);
+          form.append('phone', payload.phone);
+          form.append('email', payload.email);
+
           await fetch(GOOGLE_SHEETS_URL, {
             method: 'POST',
             mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+            body: new URLSearchParams(form)
           });
         } else {
           // Demo mode – simulate a short delay
